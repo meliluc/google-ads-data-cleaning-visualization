@@ -1,4 +1,4 @@
-
+![Google Ads Campaign Performance Analysis](assets/google_ads_cover.webp)
 <h1 align="center">Google Ads Campaign Performance Analysis</h1>
 
 <p align="center">

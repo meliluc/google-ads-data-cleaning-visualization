@@ -1,167 +1,228 @@
-# Google Ads Data Cleaning & Visualization  
 
-📊 **Proyecto académico – CoderHouse Data Science I**  
-Este proyecto consiste en la **limpieza, exploración y visualización** de un dataset de **Google Ads**, aplicando técnicas de **data cleaning y análisis exploratorio (EDA)** con Python.  
+<h1 align="center">Google Ads Campaign Performance Analysis</h1>
 
----
+<p align="center">
+  <strong>MARKETING ANALYTICS · CASE STUDY 02</strong>
+</p>
 
-# Google Ads Data Cleaning & Visualization  
+<p align="center">
+  From raw advertising data to actionable marketing insights.
+</p>
 
-📌 Este repositorio contiene un proyecto de **Data Cleaning y Exploración de Datos (EDA)** aplicado a un dataset de **Google Ads**, realizado como parte de la carrera de Data Science en CoderHouse.  
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-123E48?style=flat-square&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Pandas-16857D?style=flat-square"/>
+  <img src="https://img.shields.io/badge/NumPy-16857D?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Matplotlib-126477?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Marketing_Analytics-126477?style=flat-square"/>
+</p>
 
----
-
-## ▶️ Cómo abrir el notebook  
-
-Puedes revisar el proyecto de dos maneras:  
-
-1. **Ver en GitHub**:  
-   🔗 [Notebook en GitHub](https://github.com/meliluc/google-ads-data-cleaning-visualization/blob/main/ProyectoDSParteI_Lucero_Antonietti.ipynb)  
-
-2. **Abrir y ejecutar en Google Colab** (recomendado):    
-   [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/meliluc/google-ads-data-cleaning-visualization/blob/main/ProyectoDSParteI_Lucero_Antonietti.ipynb)  
-
----
-
-## 🛠️ Herramientas Utilizadas
-- Python  
-- Pandas  
-- NumPy  
-- Seaborn  
-- Matplotlib  
-- Jupyter / Google Colab
+<p align="center">
+  <a href="#performance-overview">Performance</a> ·
+  <a href="#key-business-insights">Insights</a> ·
+  <a href="#strategic-recommendations">Strategy</a> ·
+  <a href="#analytical-approach">Methodology</a> ·
+  <a href="#project-resources">Resources</a>
+</p>
 
 ---
 
-## 🎯 Objetivos
-- Realizar **data cleaning** y detección de valores perdidos.  
-- Definir **preguntas de investigación** e hipótesis iniciales.  
-- Generar **visualizaciones univariadas, bivariadas y multivariadas**.  
-- Interpretar los resultados vinculándolos con el negocio.  
+## Which advertising segments deliver the greatest efficiency?
+
+This marketing analytics case study explores Google Ads performance through data cleaning, exploratory analysis and advertising KPI development.
+
+Using a simulated advertising dataset focused on data analytics courses, the project evaluates device performance, keyword efficiency and daily trends to identify potential campaign optimization opportunities.
+
+### Project at a Glance
+
+| Records analyzed | Variables | Marketing KPIs | Devices |
+| :---: | :---: | :---: | :---: |
+| **2,599** | **15** | **7** | **3** |
+
+> **Key discovery:** Desktop records the lowest observed cost per conversion and the highest observed ROAS among the three device categories.
 
 ---
 
-## 🔎 1. Exploración inicial
-- Cargamos el dataset en un **DataFrame de Pandas**.  
-- Revisamos dimensiones, tipos de datos y valores nulos (`.info()`, `.isnull().sum()`).  
-- Identificamos problemas típicos de datos crudos:  
-  - Fechas con formatos mezclados.  
-  - Variables monetarias con símbolos (`$`, `,`).  
-  - Valores faltantes (`NaN`).  
-  - Categorías duplicadas por mayúsculas/minúsculas (ej: *Mobile, mobile, MOBILE*).  
+## Performance Overview
+
+### 01 · Device Performance
+
+[![Device Performance](visualizations/device_performance.webp)](visualizations/device_performance.webp)
+
+Desktop presents the strongest observed advertising efficiency in terms of CPA and ROAS.
+
+### 02 · Keyword Performance
+
+[![Keyword Performance](visualizations/keyword_performance.webp)](visualizations/keyword_performance.webp)
+
+Keyword-level analysis identifies potential opportunities for improving advertising efficiency and budget allocation.
+
+### 03 · Daily Performance Trends
+
+[![Daily Performance](visualizations/daily_trends.webp)](visualizations/daily_trends.webp)
+
+Daily monitoring provides insights into fluctuations in campaign efficiency throughout November 2024.
+
+### 04 · Data Quality Assessment
+
+<details>
+<summary><strong>Explore data quality and missing values</strong></summary>
+
+<br>
+
+[![Data Quality](visualizations/data_quality.webp)](visualizations/data_quality.webp)
+
+Missing values, inconsistent categories, formatting issues and unreliable calculated metrics were identified during the data preparation process.
+
+Missing advertising metrics were preserved rather than replaced with artificial values.
+
+</details>
 
 ---
 
-## 🧹 2. Limpieza de datos
+## Key Business Insights
 
-**a) Fechas**  
-- Creamos una función para parsear múltiples formatos (`2024/11/16`, `16-11-2024`, `2024-11-04`).  
-- Convertimos `Ad_Date` a tipo `datetime64[ns]`.  
+| Finding | Observed result |
+| --- | --- |
+| Lowest device CPA | Desktop — $32.60 |
+| Highest device ROAS | Desktop — 7.00x |
+| Lowest keyword CPA | Data analytics training — $32.08 |
+| Highest keyword ROAS | Data analytics course — 7.13x |
+| Cost vs. conversions | Negligible linear correlation |
+| Clicks vs. sales | Negligible linear correlation |
 
-**b) Variables monetarias**  
-- Quitamos símbolos y separadores en `Cost` y `Sale_Amount`.  
-- Convertimos esas columnas a `float`.  
+These findings highlight the importance of evaluating advertising efficiency beyond traffic volume and investment levels.
 
-**c) Tipos de datos**  
-- Columnas categóricas (`Campaign_Name`, `Location`, `Device`, `Keyword`) → `string`.  
-- Variables numéricas (`Clicks`, `Impressions`, `Conversions`, `Leads`) → `float`.  
-
-**d) Valores faltantes**  
-- Detectamos nulos en columnas clave.  
-- Los rellenamos con la **mediana** de cada columna numérica (más robusta que la media).  
-
-**e) Normalización de categorías**  
-- Unificamos categorías de `Device` en minúsculas (`desktop`, `mobile`, `tablet`).  
+Results are exploratory and based on available observations. Statistical significance and sales attribution have not been established.
 
 ---
 
-## 📊 3. Control de calidad
-- Verificamos nulos tras la limpieza (`.isnull().sum()`).  
-- Revisamos valores atípicos (ej: ceros en columnas monetarias).  
-- Confirmamos consistencia de tipos de datos finales.  
+## Strategic Recommendations
+
+| Business opportunity | Proposed strategy |
+| --- | --- |
+| Budget allocation | Test incremental budget adjustments across device segments. |
+| Keyword optimization | Evaluate high-efficiency keywords through controlled experiments. |
+| Conversion optimization | Investigate landing page performance and device-specific user experience. |
+| Performance monitoring | Track CPA, CVR and ROAS alongside data coverage. |
+| Data reliability | Implement automated validation of advertising metrics. |
+
+*Recommendations represent proposed actions, not implemented strategies or verified commercial outcomes.*
 
 ---
 
-## 📈 4. Análisis y visualizaciones
-- Creamos gráficos multivariados para explorar relaciones:  
-  - **Ejemplo 1**: `Cost vs Sale_Amount`, tamaño proporcional a `Clicks`, color por `Device`.  
-  - **Ejemplo 2**: Figura **FacetGrid** separando métricas por dispositivo.  
-- Acompañamos cada visualización con análisis descriptivo de patrones.  
+## Analytical Approach
+
+**Raw Data → Quality Assessment → Data Cleaning → KPI Engineering → Exploratory Analysis → Business Insights**
+
+<details>
+<summary><strong>Explore the analytical methodology</strong></summary>
+
+<br>
+
+1. Initial dataset exploration.
+2. Missing-value and duplicate assessment.
+3. Date and currency normalization.
+4. Categorical data standardization.
+5. Validation of calculated advertising metrics.
+6. Marketing KPI development.
+7. Device and keyword segmentation.
+8. Daily performance analysis.
+9. Correlation analysis.
+10. Business recommendations and limitations.
+
+</details>
+
+<details>
+<summary><strong>Marketing KPIs & Formulas</strong></summary>
+
+<br>
+
+| KPI | Formula |
+| --- | --- |
+| CTR | Clicks / Impressions × 100 |
+| CPC | Cost / Clicks |
+| CPM | Cost / Impressions × 1,000 |
+| CVR | Conversions / Clicks × 100 |
+| CPA | Cost / Conversions |
+| CPL | Cost / Leads |
+| ROAS | Sales Amount / Advertising Cost |
+
+Aggregate ratios are calculated using corresponding valid observations rather than simple averages of individual ratios.
+
+</details>
+
+<details>
+<summary><strong>Tools & Technologies</strong></summary>
+
+<br>
+
+| Technology | Application |
+| --- | --- |
+| Python | Data processing and analysis |
+| Pandas | Data cleaning and transformation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Jupyter Notebook | Reproducible analytical workflow |
+
+</details>
 
 ---
 
-## 📊 5. Estadísticos descriptivos
-- Calculamos resúmenes numéricos (`mean`, `median`, `std`) para variables clave (`Cost`, `Clicks`, `Sale_Amount`).  
-- Estos respaldaron lo observado en los gráficos.  
+## Project Resources
+
+<p align="center">
+  <a href="google_ads_performance_analysis.ipynb">
+    <img src="https://img.shields.io/badge/View-Analysis_Notebook-16857D?style=for-the-badge&logo=jupyter&logoColor=white"/>
+  </a>
+  <a href="https://colab.research.google.com/github/meliluc/google-ads-data-cleaning-visualization/blob/main/google_ads_performance_analysis.ipynb">
+    <img src="https://img.shields.io/badge/Open-Google_Colab-123E48?style=for-the-badge&logo=googlecolab&logoColor=white"/>
+  </a>
+</p>
+
+| Resource | Access |
+| --- | --- |
+| Updated analysis notebook | [View notebook](google_ads_performance_analysis.ipynb) |
+| Performance visualizations | [Explore charts](visualizations/) |
+| Original academic notebook | [View original version](ProyectoDSParteI_Lucero_Antonietti.ipynb) |
+
+The updated notebook includes executed outputs. Re-execution requires access to the corresponding CSV dataset.
 
 ---
 
-## 📝 6. Conclusiones preliminares
-- Los datos sin limpiar generaban **patrones artificiales** (ej: forma de cruz en scatterplots).  
-- Tras la limpieza, las relaciones **Cost → Sale_Amount** fueron más consistentes.  
-- El dataset quedó preparado para futuros **modelos predictivos** (ej: predecir ventas a partir de inversión, clics, dispositivo, etc.).  
+## Data Source & Limitations
+
+**Dataset:** Google Ads Data Analytics Sales (Raw & Uncleaned)
+
+**Analysis period:** November 2024
+
+**Project type:** Educational and professional portfolio case study.
+
+- The analysis uses simulated advertising data.
+- The revised dataset contains 2,599 records, compared with 2,075 in the original academic notebook.
+- Missing observations may affect aggregate metrics.
+- Sales attribution and currency denomination have not been independently verified.
+- The dataset contains one standardized campaign and one geographic location.
+- Observed correlations do not imply causation.
+- Dataset source and license verification are pending.
+
+The original academic project was subsequently revised with AI assistance to improve analytical methodology, reproducibility and professional presentation.
 
 ---
 
-## 📂 Estructura del Repositorio
+<p align="center">
+  <strong>Melina Lucero</strong>
+</p>
 
-├── ProyectoDS_ParteI_LuceroAntonietti.ipynb   # Notebook principal ├── dataset_google_ads.csv                     # Dataset utilizado └── README.md                                  # Descripción del proyecto
+<p align="center">
+  Digital Marketing & Analytics Specialist
+</p>
 
-
----
-
-## 🚀 Próximos pasos: Predicción en el Proyecto  
-
-Tras la limpieza y el análisis exploratorio, el siguiente objetivo es avanzar hacia la **modelización predictiva** para estimar el monto de ventas (`Sale_Amount`) en función de otras variables.  
-
-### 🎯 1. Definir el objetivo de predicción  
-👉 **Predecir `Sale_Amount` (variable continua)** a partir de variables como `Cost`, `Clicks`, `Impressions`, `Device`, `Location`, etc.  
-➡️ Se trata de un **problema de regresión**.  
-
----
-
-### 🛠️ 2. Preparación de los datos para Machine Learning  
-- **Features (X)**: `Cost`, `Clicks`, `Impressions`, `Leads`, `Device`, `Location`.  
-- **Target (y)**: `Sale_Amount`.  
-- **Codificación de variables categóricas** (`Device`, `Location`, etc.) con *OneHotEncoding*.  
-- **Escalado de datos** para algoritmos sensibles a la escala (ej. Regresión lineal, SVM).  
-- **División Train/Test** con `train_test_split` (ej: 80/20).  
-
----
-
-### 🤖 3. Entrenamiento de modelos de regresión  
-Se evaluarán diferentes algoritmos:  
-- **Regresión Lineal** (baseline, interpretable).  
-- **Árboles de Decisión / Random Forest** (captura de relaciones no lineales).  
-- **Gradient Boosting / XGBoost** (modelos más potentes y precisos).  
-
----
-
-### 📊 4. Evaluación de modelos  
-Se utilizarán métricas clave:  
-
-- **R² (Coeficiente de determinación)** → mide qué tan bien el modelo explica la variabilidad de las ventas (`Sale_Amount`).  
-- **RMSE (Error cuadrático medio)** → indica cuánto se equivoca en promedio el modelo en sus predicciones.  
-
-Estas métricas permitirán comparar la performance de los distintos algoritmos (Regresión Lineal, Random Forest, Gradient Boosting).  
-
----
-
-### 🔮 5. Interpretación y conclusiones  
-- Identificar las **variables con mayor influencia** en las ventas (`feature importance`).  
-- Responder preguntas de negocio:  
-  - ¿El **costo** es el factor más determinante?  
-  - ¿El número de **clicks** predice mejor las ventas que las impresiones?  
-  - ¿El **dispositivo o la ubicación** generan diferencias significativas?  
-- Determinar si el modelo tiene **precisión suficiente** para ser utilizado en un entorno real de toma de decisiones.  
-
----
-
-## 👩‍💻 Autora  
-
-**Melina Lucero Antonietti**  
-
-🔗 [LinkedIn](https://www.linkedin.com/in/melina-lucero/) 
-💻 [GitHub](https://github.com/meliluc)  
-
----
+<p align="center">
+  <a href="https://www.linkedin.com/in/melina-lucero/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-167D8D?style=flat-square&logo=linkedin&logoColor=white"/>
+  </a>
+  <a href="https://github.com/meliluc">
+    <img src="https://img.shields.io/badge/GitHub-Portfolio-123E48?style=flat-square&logo=github&logoColor=white"/>
+  </a>
+</p>

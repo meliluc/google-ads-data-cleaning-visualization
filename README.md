@@ -192,7 +192,9 @@ The updated notebook includes executed outputs. Re-execution requires access to 
 
 ## Data Source & Limitations
 
-**Dataset:** Google Ads Data Analytics Sales (Raw & Uncleaned)
+**Dataset:** [Google Ads Sales Dataset — Kaggle](https://www.kaggle.com/datasets/nayakganesh007/google-ads-sales-dataset)
+
+**Source:** Kaggle — nayakganesh007
 
 **Analysis period:** November 2024
 
